@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Content Campaigns | Green Book Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #F5F1E8;
+            color: #222222;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 2px solid #000000;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+        
+        .header .tagline {
+            font-size: 1.1rem;
+            color: #222222;
+            font-weight: 400;
+            font-style: italic;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+        
+        .included-list {
+            background: #FFFFFF;
+            padding: 32px;
+            border-radius: 8px;
+            border-left: 4px solid #FF6D1F;
+        }
+        
+        .included-list ul {
+            list-style: none;
+        }
+        
+        .included-list li {
+            padding: 12px 0;
+            padding-left: 28px;
+            position: relative;
+            color: #222222;
+        }
+        
+        .included-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FF6D1F;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .package {
+            background: #FFFFFF;
+            padding: 32px;
+            margin-bottom: 32px;
+            border-radius: 8px;
+            border: 2px solid #000000;
+            position: relative;
+        }
+        
+
+        
+        .package-header {
+            margin-bottom: 20px;
+        }
+        
+        .package-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+        
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF6D1F;
+            margin-bottom: 12px;
+        }
+        
+        .package-price small {
+            font-size: 1rem;
+            color: #222222;
+            font-weight: 400;
+        }
+        
+        .package-description {
+            color: #222222;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .package-details ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .package-details li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #222222;
+        }
+        
+        .package-details li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #FF6D1F;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .guarantee-box {
+            background: #F5F1E8;
+            padding: 16px;
+            border-radius: 4px;
+            border-left: 3px solid #FF6D1F;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .guarantee-box strong {
+            color: #FF6D1F;
+        }
+
+        
+        .terms-section {
+            background: #FFFFFF;
+            padding: 40px;
+            border-radius: 8px;
+            border-top: 4px solid #000000;
+        }
+        
+        .terms-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 16px;
+            margin-top: 32px;
+        }
+        
+        .terms-section h3:first-of-type {
+            margin-top: 0;
+        }
+        
+        .terms-section p, .terms-section ul {
+            margin-bottom: 16px;
+            color: #222222;
+        }
+        
+        .terms-section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .terms-section li {
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .terms-section li:before {
+            content: "→";
+            position: absolute;
+            left: -20px;
+            color: #FF6D1F;
+        }
+        
+        .cta-section {
+            background: #000000;
+            color: #F5F1E8;
+            padding: 60px 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: #FFFFFF;
+        }
+        
+        .cta-steps {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            text-align: left;
+        }
+        
+        .cta-step {
+            padding: 16px 0;
+            color: #F5F1E8;
+        }
+        
+        .cta-step strong {
+            color: #FF6D1F;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background: #FF6D1F;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        
+        .btn:hover {
+            background: #e55d15;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #F5F1E8;
+            color: #F5F1E8;
+        }
+        
+        .btn-secondary:hover {
+            background: #F5F1E8;
+            color: #000000;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            color: #222222;
+        }
+        
+        .footer-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+        
+        .footer-contact {
+            margin: 8px 0;
+        }
+        
+        .footer-contact a {
+            color: #FF6D1F;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .package {
+                padding: 24px;
+            }
+            
+            .cta-section {
+                padding: 40px 24px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Authority Content Campaigns</h1>
+            <p class="tagline">Strategic Content For Full-Time Founders</p>
+        </div>
+
+        <!-- INCLUDED IN EVERY PACKAGE -->
+        <div class="section">
+            <h2 class="section-title">Included in Every Package</h2>
+            <div class="included-list">
+                <ul>
+                    <li><strong>Content Strategy Session</strong> — Pillars, positioning, conversion roadmap and platform plan built before we film</li>
+                    <li><strong>ICP + Avatar Build</strong> — Know exactly who your content speaks to</li>
+                    <li><strong>Brand Voice & Messaging Document</strong> — Your tone, language, and positioning codified</li>
+                    <li><strong>Professional filming, editing, captioning, and branding</strong></li>
+                    <li><strong>Content calendar</strong> with posting schedule</li>
+                    <li><strong>Cloud folder</strong> with all raw footage and final files</li>
+                    <li><strong>You own everything forever</strong> — no licensing, no restrictions</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PACKAGES -->
+        <div class="section">
+            <h2 class="section-title">Choose Your Level</h2>
+
+            <!-- Content Strategy Session -->
+            <div class="package">
+                <div class="package-header">
+                    <div class="package-name">Content Strategy Session</div>
+                    <div class="package-price">$500</div>
+                    <p class="package-description">Best for: Founders who need clarity before cameras.</p>
+                </div>
+                <div class="package-details">
+                    <ul>
+                        <li>90-minute working session with documented deliverables</li>
+                        <li>Content pillars, ICP build, platform strategy, and 30-day topic bank</li>
+                        <li>Not a sales call — walk away with a plan whether you hire us or not</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Intro Starter -->
+            <div class="package">
+                <div class="package-header">
+                    <div class="package-name">Intro Starter</div>
+                    <div class="package-price">$997 <small>one-time</small></div>
+                    <p class="package-description">Best for: Testing the waters. One shoot, real results.</p>
+                </div>
+                <div class="package-details">
+                    <ul>
+                        <li>1 long-form video (10–12 min, YouTube/LinkedIn optimized)</li>
+                        <li>6 short-form clips (vertical, captioned, platform-ready)</li>
+                        <li>1 filming session (3–4 hours)</li>
+                        <li>Content Strategy Session included</li>
+                        <li>2-week posting schedule</li>
+                    </ul>
+                    <div class="guarantee-box">
+                        <strong>30-Day Money-Back Guarantee:</strong> After your filming session, if the content doesn't feel like YOU—if we're not aligned—I'll refund your investment. No questions asked.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foundation Authority -->
+            <div class="package">
+                <div class="package-header">
+                    <div class="package-name">Foundation Authority</div>
+                    <div class="package-price">$1,800/mo <small>or $1,500/mo (3-month commitment)</small></div>
+                    <p class="package-description">Best for: Consistent authority. Show up 2–3x per week without doing the work.</p>
+                </div>
+                <div class="package-details">
+                    <ul>
+                        <li>2 long-form videos/month</li>
+                        <li>8 short-form clips</li>
+                        <li>1 filming session/month (4–6 hours)</li>
+                        <li>Monthly strategy call (60 min)</li>
+                        <li>Content calendar for the next 30 days</li>
+                    </ul>
+                    <p><strong>3-month bonus:</strong> Content Audit + Competitive Analysis ($750 value)</p>
+                    <div class="guarantee-box">
+                        <strong>First-Month Trial:</strong> If after your first filming session and content delivery you don't see the value, we'll part ways. No hard feelings.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authority Builder -->
+            <div class="package">
+                <div class="package-header">
+                    <div class="package-name">Authority Builder</div>
+                    <div class="package-price">$3,500/mo <small>or $3,000/mo (3-month commitment)</small></div>
+                    <p class="package-description">Best for: Weekly content presence. Serious authority building.</p>
+                </div>
+                <div class="package-details">
+                    <ul>
+                        <li>4 long-form videos/month (1 per week)</li>
+                        <li>16 short-form clips (4 per week)</li>
+                        <li>2 filming sessions/month</li>
+                        <li>Monthly strategy call (90 min) with performance review</li>
+                        <li>Performance tracking — views, engagement, reach with monthly analysis</li>
+                    </ul>
+                    <p><strong>3-month bonus:</strong> Testimonial Video Package — 3 client testimonials filmed and edited ($1,500 value)</p>
+                    <div class="guarantee-box">
+                        <strong>90-Day Performance Guarantee:</strong> If after 90 days you haven't seen measurable improvement in content engagement, pipeline quality, or authority positioning, we'll extend your contract by 30 days at no cost—or part ways with a pro-rated refund for the final month.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Authority Domination -->
+            <div class="package">
+                <div class="package-header">
+                    <div class="package-name">Total Authority Domination</div>
+                    <div class="package-price">$6,000/mo <small>or $5,000/mo (3-month commitment)</small></div>
+                    <p class="package-description">Best for: Daily presence. Complete market domination.</p>
+                </div>
+                <div class="package-details">
+                    <ul>
+                        <li>6 long-form videos/month</li>
+                        <li>24 short-form clips (daily posting across 3+ platforms)</li>
+                        <li>3 filming sessions/month</li>
+                        <li>Bi-weekly strategy calls (2x per month)</li>
+                        <li>Quarterly 90-day content roadmap</li>
+                        <li>Priority scheduling + rush edits</li>
+                        <li>Performance tracking with A/B testing and strategic pivots</li>
+                    </ul>
+                    <p><strong>3-month bonus:</strong> Quarterly Performance Report + Competitive Content Analysis ($2,000 value)</p>
+                    <div class="guarantee-box">
+                        <strong>90-Day Performance Guarantee:</strong> If after 90 days you haven't seen measurable improvement in content engagement, pipeline quality, or authority positioning, we'll extend your contract by 30 days at no cost—or part ways with a pro-rated refund for the final month.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAYMENT TERMS & GUARANTEES -->
+        <div class="section">
+            <div class="terms-section">
+                <h2 class="section-title">Payment Terms & Policies</h2>
+                
+                <h3>Payment Terms</h3>
+                <p><strong>One-Time Projects (Intro Starter):</strong></p>
+                <ul>
+                    <li>50% deposit to book your filming session</li>
+                    <li>50% due upon delivery of final content</li>
+                </ul>
+                
+                <p><strong>Monthly Retainers (Foundation, Authority Builder, Total Domination):</strong></p>
+                <ul>
+                    <li>First month due in full to begin</li>
+                    <li>Recurring monthly billing on the 1st of each month</li>
+                    <li>Payment by ACH, credit card, or wire transfer</li>
+                </ul>
+
+                <h3>Cancellation Policy</h3>
+                <ul>
+                    <li>Either party may terminate monthly packages with 30 days' written notice</li>
+                    <li>Pro-rated refunds for any undelivered work</li>
+                    <li>If we determine we're not the right fit for your business, we'll provide 30 days' notice and help transition any in-progress content</li>
+                </ul>
+
+                <h3>Money-Back Guarantees</h3>
+                <p><strong>Intro Starter ($997):</strong> 30-day money-back guarantee if content doesn't feel aligned</p>
+                <p><strong>Foundation Authority:</strong> First-month trial — easy exit after Month 1 if you don't see value</p>
+                <p><strong>Authority Builder & Total Domination:</strong> 90-day performance guarantee — if you haven't seen measurable improvement, we extend 30 days free or provide pro-rated refund</p>
+            </div>
+        </div>
+
+        <!-- CTA SECTION -->
+        <div class="cta-section">
+            <h2>Ready to Start?</h2>
+            <div class="cta-steps">
+                <div class="cta-step">
+                    <strong>Step 1:</strong> Text or email with the package you're interested in
+                </div>
+                <div class="cta-step">
+                    <strong>Step 2:</strong> We'll schedule a 20-minute alignment call to confirm fit and lock in your first filming date
+                </div>
+                <div class="cta-step">
+                    <strong>Step 3:</strong> You'll receive a simple contract and invoice. Once the deposit is in, we're rolling.
+                </div>
+            </div>
+            <p style="margin-bottom: 32px; font-style: italic;">Most clients see their first content published within 2 weeks of filming.</p>
+            
+            <div class="cta-buttons">
+                <a href="sms:4432531311?&body=I'm%20interested%20in%20Authority%20Content%20Campaigns" class="btn">Text: 443-253-1311</a>
+                <a href="mailto:quintel@greenbookdigital.co?subject=Authority%20Content%20Campaigns%20Inquiry" class="btn btn-secondary">Email: quintel@greenbookdigital.co</a>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-name">Quintel Harcum</div>
+            <div class="footer-contact">Founder | Green Book Digital</div>
+            <div class="footer-contact">
+                <a href="mailto:quintel@greenbookdigital.co">quintel@greenbookdigital.co</a>
+            </div>
+            <div class="footer-contact">
+                <a href="tel:4432531311">443-253-1311</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
